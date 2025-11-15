@@ -1,0 +1,158 @@
+/* ----------------------------------------------------
+   GLOBAL STYLE
+---------------------------------------------------- */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0c0c0c;
+    color: #e8e8e8;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: auto;
+    padding-top: 40px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+h1, h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px #00eaff88;
+}
+
+/* ----------------------------------------------------
+   CARD / FORM BOX
+---------------------------------------------------- */
+.form-box {
+    background: linear-gradient(145deg, #111, #0b0b0b);
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 15px;
+    box-shadow: 
+        0 0 10px #000,
+        inset 0 0 12px #0ff2;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.form-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 0 15px #0ff4,
+        inset 0 0 20px #0ff3;
+}
+
+/* ----------------------------------------------------
+   INPUTS
+---------------------------------------------------- */
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 6px 0 14px 0;
+    background: #0f0f0f;
+    border: 1px solid #222;
+    color: #0ff;
+    border-radius: 8px;
+    outline: none;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus {
+    border-color: #00eaff;
+    box-shadow: 0 0 10px #00eaff55;
+}
+
+/* ----------------------------------------------------
+   BUTTONS
+---------------------------------------------------- */
+button {
+    width: 48%;
+    padding: 12px;
+    margin: 6px 1%;
+    background: #111;
+    border: 1px solid #00eaff44;
+    color: #e8e8e8;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+button:hover {
+    color: #0ff;
+    background: #0f0f0f;
+    border-color: #00eaff;
+    box-shadow: 0 0 12px #00eaff88;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* Ripple hover effect */
+button::before {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    background: #00eaff44;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    top: var(--y);
+    left: var(--x);
+    pointer-events: none;
+    transition: width 0.3s ease, height 0.3s ease;
+}
+
+button:hover::before {
+    width: 200px;
+    height: 200px;
+}
+
+/* Track mouse inside button */
+button.addEventListener;
+
+/* ----------------------------------------------------
+   RESULT BOX
+---------------------------------------------------- */
+#result-box {
+    background: #000;
+    padding: 20px;
+    min-height: 200px;
+    border-radius: 10px;
+    white-space: pre-wrap;
+    box-shadow: inset 0 0 15px #00eaff33;
+    border: 1px solid #00eaff22;
+    font-family: "Consolas", monospace;
+    letter-spacing: 0.5px;
+}
+
+/* ----------------------------------------------------
+   POPUP MOUSE EFFECT
+---------------------------------------------------- */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 25px;
+    height: 25px;
+    pointer-events: none;
+    color: #00eaff;
+    font-size: 24px;
+    opacity: 0;
+    transition: opacity 0.15s ease-out, transform 0.1s ease-out;
+    transform: scale(1.3);
+}
+
+/* ----------------------------------------------------
+   ANIMATIONS
+---------------------------------------------------- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
